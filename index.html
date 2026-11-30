@@ -1,0 +1,3098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anahata - Serene Bhajan Player & Devotional Sanctuary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #140804;
+      --bg-card: #200d07;
+      --bg-card-hover: #2b130a;
+      --border-gold: #d4af37;
+      --border-gold-soft: rgba(212, 175, 55, 0.28);
+      --saffron: #ff7722;
+      --saffron-bright: #ff944d;
+      --saffron-glow: rgba(255, 119, 34, 0.45);
+      --antique-gold: #e5c158;
+      --antique-gold-glow: rgba(229, 193, 88, 0.35);
+      --cream: #fdf6e3;
+      --cream-muted: #d8c8b8;
+      --maroon-deep: #2a0b08;
+      --maroon-rich: #42110c;
+      --accent-red: #c22b1e;
+      --shadow-warm: 0 12px 36px rgba(0, 0, 0, 0.65), 0 0 24px rgba(255, 119, 34, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-title: 'Cinzel', serif;
+      --font-body: 'Cormorant Garamond', Georgia, serif;
+      --font-devanagari: 'Noto Sans Devanagari', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 15%, #2d120a 0%, #170703 60%, #0d0402 100%);
+      color: var(--cream);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      selection-background-color: var(--saffron);
+      selection-color: #fff;
+    }
+
+    /* Ambient Decorative Background Elements */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 30%, rgba(255, 119, 34, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.08) 0%, transparent 45%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Temple Ornamental Top & Bottom Borders */
+    .temple-border-strip {
+      height: 6px;
+      background: linear-gradient(90deg, 
+        transparent 0%, 
+        var(--border-gold) 15%, 
+        var(--saffron) 50%, 
+        var(--border-gold) 85%, 
+        transparent 100%);
+      opacity: 0.85;
+      box-shadow: 0 0 12px var(--saffron-glow);
+      position: relative;
+      z-index: 20;
+    }
+
+    /* Main Container */
+    .app-container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 16px 20px 48px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* App Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0 24px;
+      border-bottom: 1px solid var(--border-gold-soft);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .sacred-om-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--saffron) 0%, var(--maroon-rich) 100%);
+      border: 2px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255, 230, 150, 0.8);
+      box-shadow: 0 0 18px var(--saffron-glow);
+      transition: transform 0.4s ease;
+      cursor: pointer;
+    }
+
+    .sacred-om-badge:hover {
+      transform: scale(1.08) rotate(5deg);
+    }
+
+    .brand-text h1 {
+      font-family: var(--font-title);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: var(--antique-gold);
+      text-transform: uppercase;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8), 0 0 16px var(--antique-gold-glow);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-text p {
+      font-size: 14px;
+      letter-spacing: 1px;
+      color: var(--cream-muted);
+      font-style: italic;
+    }
+
+    .header-quick-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Top Action Pill Buttons */
+    .pill-btn {
+      background: rgba(43, 20, 12, 0.85);
+      border: 1px solid var(--border-gold-soft);
+      border-radius: 30px;
+      padding: 8px 16px;
+      color: var(--cream);
+      font-family: var(--font-title);
+      font-size: 12px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .pill-btn:hover, .pill-btn.active {
+      border-color: var(--border-gold);
+      background: linear-gradient(135deg, var(--maroon-rich), var(--maroon-deep));
+      color: var(--antique-gold);
+      box-shadow: 0 0 14px var(--saffron-glow);
+      transform: translateY(-1px);
+    }
+
+    .pill-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    /* Main Grid Layout */
+    .sanctuary-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .sanctuary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Cards Style */
+    .card-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-warm);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Corner Temple Motifs */
+    .card-panel::before {
+      content: "✦";
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      color: var(--border-gold);
+      font-size: 12px;
+      opacity: 0.6;
+    }
+    .card-panel::after {
+      content: "✦";
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      color: var(--border-gold);
+      font-size: 12px;
+      opacity: 0.6;
+    }
+
+    /* LEFT COLUMN: Visualizer & Player */
+    .player-section {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Sacred Stage (Mandala & Diya) */
+    .visualizer-stage {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(74, 25, 12, 0.45) 0%, rgba(20, 8, 4, 0.85) 75%);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    /* Background Spectrum Canvas */
+    #visualizerCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Rotating Sacred Mandala Container */
+    .mandala-wrap {
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      pointer-events: none;
+      transition: transform 0.2s ease-out;
+    }
+
+    .mandala-svg {
+      width: 100%;
+      height: 100%;
+      transform-origin: center center;
+      animation: spinMandala 40s linear infinite;
+      animation-play-state: paused;
+      filter: drop-shadow(0 0 12px rgba(255, 119, 34, 0.35));
+    }
+
+    .mandala-svg.playing {
+      animation-play-state: running;
+    }
+
+    @keyframes spinMandala {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Central Sacred Diya */
+    .diya-container {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transform: translateY(18px);
+    }
+
+    .flame-aura {
+      position: absolute;
+      top: -36px;
+      width: 80px;
+      height: 80px;
+      background: radial-gradient(circle, rgba(255, 160, 40, 0.75) 0%, rgba(255, 80, 10, 0.25) 50%, transparent 80%);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: pulseAura 2.2s infinite alternate ease-in-out;
+    }
+
+    .flame-flicker {
+      width: 22px;
+      height: 38px;
+      background: radial-gradient(ellipse at bottom, #fff 10%, #ffe600 35%, #ff5500 80%);
+      border-radius: 50% 50% 35% 35% / 60% 60% 40% 40%;
+      box-shadow: 
+        0 0 16px #ff7722,
+        0 0 32px #ffbb00,
+        0 0 48px rgba(255, 80, 0, 0.6);
+      transform-origin: 50% 90%;
+      animation: flameMotion 0.85s infinite alternate ease-in-out;
+      margin-bottom: -4px;
+    }
+
+    .flame-wick {
+      width: 3px;
+      height: 8px;
+      background: #3a1505;
+      margin-bottom: -2px;
+      border-radius: 1px;
+    }
+
+    .diya-body-svg {
+      width: 105px;
+      height: 48px;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.8));
+    }
+
+    @keyframes flameMotion {
+      0% { transform: scale(0.96, 1.04) rotate(-1.5deg); }
+      50% { transform: scale(1.04, 0.95) rotate(1.2deg); }
+      100% { transform: scale(1.0, 1.02) rotate(-0.5deg); }
+    }
+
+    @keyframes pulseAura {
+      0% { opacity: 0.6; transform: scale(0.92); }
+      100% { opacity: 1.0; transform: scale(1.15); }
+    }
+
+    /* Track Meta Overlay */
+    .track-meta-overlay {
+      position: absolute;
+      bottom: 12px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .raga-badge {
+      background: rgba(26, 10, 5, 0.85);
+      border: 1px solid var(--border-gold-soft);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      letter-spacing: 0.8px;
+      color: var(--antique-gold);
+      backdrop-filter: blur(4px);
+    }
+
+    .track-status-pill {
+      background: rgba(255, 119, 34, 0.15);
+      border: 1px solid var(--saffron);
+      color: var(--saffron-bright);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-family: var(--font-title);
+    }
+
+    /* Active Track Information Banner */
+    .track-info-banner {
+      text-align: center;
+      padding: 4px 0 8px;
+    }
+
+    .track-info-banner h2 {
+      font-family: var(--font-title);
+      font-size: 26px;
+      color: var(--antique-gold);
+      letter-spacing: 1.5px;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+    }
+
+    .track-info-banner p {
+      font-size: 16px;
+      color: var(--cream-muted);
+      letter-spacing: 0.5px;
+    }
+
+    /* Audio Timeline Scrub Bar */
+    .timeline-container {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .time-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--cream-muted);
+      font-family: monospace;
+      letter-spacing: 0.5px;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: rgba(212, 175, 55, 0.15);
+      border-radius: 4px;
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .progress-bar-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--border-gold), var(--saffron));
+      box-shadow: 0 0 10px var(--saffron-glow);
+      border-radius: 4px;
+      transition: width 0.1s linear;
+    }
+
+    /* Player Controls Grid */
+    .player-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin: 12px 0 6px;
+    }
+
+    .ctrl-btn {
+      background: transparent;
+      border: none;
+      color: var(--cream-muted);
+      cursor: pointer;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .ctrl-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    .ctrl-btn:hover {
+      color: var(--antique-gold);
+      background: rgba(212, 175, 55, 0.12);
+      transform: scale(1.1);
+    }
+
+    .ctrl-btn.active {
+      color: var(--saffron-bright);
+      background: rgba(255, 119, 34, 0.18);
+    }
+
+    .play-pause-btn {
+      width: 66px;
+      height: 66px;
+      background: radial-gradient(circle, var(--saffron) 0%, var(--maroon-rich) 90%);
+      border: 2px solid var(--border-gold);
+      color: #fff;
+      box-shadow: 0 0 20px var(--saffron-glow), 0 4px 16px rgba(0,0,0,0.6);
+      transform: scale(1);
+    }
+
+    .play-pause-btn:hover {
+      color: #fff;
+      background: radial-gradient(circle, var(--saffron-bright) 0%, var(--accent-red) 90%);
+      transform: scale(1.08);
+      box-shadow: 0 0 28px rgba(255, 148, 77, 0.7);
+    }
+
+    .play-pause-btn svg {
+      width: 28px;
+      height: 28px;
+      fill: #fff;
+    }
+
+    /* Volume & Master Controls */
+    .secondary-controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-gold-soft);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .volume-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      max-width: 240px;
+    }
+
+    .volume-group svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--antique-gold);
+    }
+
+    .custom-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: rgba(212, 175, 55, 0.2);
+      border-radius: 3px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .custom-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--border-gold);
+      box-shadow: 0 0 8px var(--saffron);
+      cursor: pointer;
+      border: 2px solid #1a0d08;
+      transition: transform 0.15s ease;
+    }
+
+    .custom-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.25);
+    }
+
+    /* Tanpura Synthesizer Panel */
+    .tanpura-box {
+      background: linear-gradient(135deg, rgba(42, 11, 8, 0.7), rgba(26, 13, 8, 0.9));
+      border: 1px solid var(--border-gold-soft);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tanpura-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .tanpura-icon-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--antique-gold);
+      font-size: 20px;
+    }
+
+    .tanpura-strings-indicator {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .string-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.25);
+      border: 1px solid var(--border-gold-soft);
+      transition: all 0.3s ease;
+    }
+
+    .string-dot.plucked {
+      background: var(--saffron);
+      box-shadow: 0 0 10px var(--saffron);
+      transform: scale(1.3);
+    }
+
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider-toggle {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(212, 175, 55, 0.2);
+      border: 1px solid var(--border-gold-soft);
+      transition: .4s;
+      border-radius: 26px;
+    }
+
+    .slider-toggle:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: var(--cream);
+      transition: .3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider-toggle {
+      background-color: var(--saffron);
+      box-shadow: 0 0 12px var(--saffron-glow);
+    }
+
+    input:checked + .slider-toggle:before {
+      transform: translateX(22px);
+      background-color: #fff;
+    }
+
+    /* Meditation Timer Strip */
+    .timer-strip {
+      background: rgba(30, 12, 6, 0.6);
+      border: 1px dashed var(--border-gold-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .timer-label-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--antique-gold);
+      font-family: var(--font-title);
+    }
+
+    .timer-buttons-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .timer-chip {
+      background: rgba(43, 20, 12, 0.7);
+      border: 1px solid var(--border-gold-soft);
+      border-radius: 16px;
+      padding: 5px 12px;
+      font-size: 12px;
+      color: var(--cream-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .timer-chip:hover, .timer-chip.active {
+      border-color: var(--saffron);
+      color: #fff;
+      background: var(--saffron);
+      box-shadow: 0 0 10px var(--saffron-glow);
+    }
+
+    /* Playlist Section inside left column */
+    .playlist-wrapper {
+      margin-top: 10px;
+    }
+
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .section-header-row h3 {
+      font-family: var(--font-title);
+      font-size: 17px;
+      color: var(--antique-gold);
+      letter-spacing: 1.2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .upload-btn-label {
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border-gold-soft);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 12px;
+      color: var(--cream);
+      font-family: var(--font-title);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .upload-btn-label:hover {
+      background: rgba(212, 175, 55, 0.25);
+      border-color: var(--border-gold);
+      color: var(--antique-gold);
+    }
+
+    #fileUploadInput {
+      display: none;
+    }
+
+    .playlist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 250px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+
+    /* Custom Scrollbar */
+    .playlist-list::-webkit-scrollbar, .lyrics-scroll-box::-webkit-scrollbar {
+      width: 5px;
+    }
+    .playlist-list::-webkit-scrollbar-thumb, .lyrics-scroll-box::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.3);
+      border-radius: 4px;
+    }
+
+    .playlist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: rgba(36, 15, 8, 0.6);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .playlist-item:hover {
+      background: rgba(54, 22, 12, 0.8);
+      border-color: var(--border-gold-soft);
+      transform: translateX(3px);
+    }
+
+    .playlist-item.active {
+      background: linear-gradient(90deg, rgba(66, 17, 12, 0.8), rgba(42, 11, 8, 0.9));
+      border-color: var(--saffron);
+      box-shadow: inset 3px 0 0 var(--saffron);
+    }
+
+    .item-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .item-num {
+      font-family: var(--font-title);
+      font-size: 12px;
+      color: var(--border-gold);
+      width: 20px;
+      text-align: center;
+    }
+
+    .item-title-group h4 {
+      font-family: var(--font-title);
+      font-size: 15px;
+      color: var(--cream);
+      letter-spacing: 0.5px;
+    }
+
+    .playlist-item.active .item-title-group h4 {
+      color: var(--antique-gold);
+    }
+
+    .item-title-group p {
+      font-size: 13px;
+      color: var(--cream-muted);
+    }
+
+    .item-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .item-tag {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--antique-gold);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .item-duration {
+      font-size: 12px;
+      color: var(--cream-muted);
+      font-family: monospace;
+    }
+
+    /* RIGHT COLUMN: Tabs for Lyrics & 108-Japamala */
+    .tabs-header {
+      display: flex;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-gold-soft);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    .tab-nav-btn {
+      background: transparent;
+      border: none;
+      font-family: var(--font-title);
+      font-size: 14px;
+      letter-spacing: 1.2px;
+      color: var(--cream-muted);
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-nav-btn:hover {
+      color: var(--antique-gold);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .tab-nav-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, var(--maroon-rich), var(--saffron));
+      box-shadow: 0 0 14px var(--saffron-glow);
+    }
+
+    .tab-pane {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Lyrics Display Section */
+    .lyrics-scroll-box {
+      max-height: 520px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-right: 8px;
+    }
+
+    .lyrics-card {
+      background: rgba(30, 11, 6, 0.5);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+      position: relative;
+    }
+
+    .lyrics-card.active {
+      background: linear-gradient(135deg, rgba(66, 17, 12, 0.85), rgba(42, 11, 8, 0.95));
+      border-color: var(--saffron);
+      box-shadow: 0 0 20px var(--saffron-glow), inset 0 0 12px rgba(255, 119, 34, 0.15);
+      transform: scale(1.02);
+    }
+
+    .lyrics-card.active::before {
+      content: "ॐ";
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      color: var(--saffron);
+      font-size: 20px;
+      opacity: 0.9;
+      animation: pulseAura 2s infinite alternate;
+    }
+
+    .lyrics-devanagari {
+      font-family: var(--font-devanagari);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--cream);
+      line-height: 1.6;
+      margin-bottom: 6px;
+    }
+
+    .lyrics-card.active .lyrics-devanagari {
+      color: #fff;
+      text-shadow: 0 0 8px rgba(255, 220, 150, 0.7);
+    }
+
+    .lyrics-transliteration {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--antique-gold);
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .lyrics-meaning {
+      font-size: 14px;
+      color: var(--cream-muted);
+      line-height: 1.45;
+      border-top: 1px dashed rgba(212, 175, 55, 0.2);
+      padding-top: 6px;
+    }
+
+    /* 108-BEAD JAPAMALA CHANTING COUNTER */
+    .mala-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      position: relative;
+    }
+
+    .mala-circle-container {
+      position: relative;
+      width: 320px;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #malaSvg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .mala-bead {
+      cursor: pointer;
+      transition: fill 0.25s, r 0.25s, filter 0.25s;
+    }
+
+    .mala-bead:hover {
+      r: 5px;
+      fill: var(--saffron-bright);
+    }
+
+    .mala-center-dial {
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #2d1108 0%, #170703 100%);
+      border: 2px solid var(--border-gold);
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.8), inset 0 0 16px rgba(212, 175, 55, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mala-center-dial:active {
+      transform: scale(0.96);
+      box-shadow: 0 0 30px var(--saffron-glow);
+    }
+
+    .dial-count {
+      font-family: var(--font-title);
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--antique-gold);
+      line-height: 1;
+      text-shadow: 0 0 14px var(--antique-gold-glow);
+    }
+
+    .dial-total {
+      font-size: 13px;
+      color: var(--cream-muted);
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    .dial-sub {
+      font-size: 11px;
+      color: var(--saffron);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-top: 6px;
+    }
+
+    /* Mala Stats & Controls */
+    .mala-stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .mala-stat-card {
+      background: rgba(30, 11, 6, 0.6);
+      border: 1px solid var(--border-gold-soft);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      text-align: center;
+    }
+
+    .mala-stat-card span {
+      display: block;
+      font-size: 12px;
+      color: var(--cream-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .mala-stat-card strong {
+      font-family: var(--font-title);
+      font-size: 20px;
+      color: var(--antique-gold);
+    }
+
+    .mala-actions-row {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .btn-mala-action {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-title);
+      font-size: 13px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+      border: 1px solid var(--border-gold-soft);
+    }
+
+    .btn-chant {
+      background: linear-gradient(135deg, var(--saffron), #c2400e);
+      color: #fff;
+      border-color: var(--border-gold);
+      box-shadow: 0 0 16px var(--saffron-glow);
+    }
+
+    .btn-chant:hover {
+      background: linear-gradient(135deg, var(--saffron-bright), var(--saffron));
+      transform: translateY(-2px);
+      box-shadow: 0 0 24px var(--saffron-glow);
+    }
+
+    .btn-reset-mala {
+      background: rgba(43, 20, 12, 0.8);
+      color: var(--cream-muted);
+    }
+
+    .btn-reset-mala:hover {
+      background: rgba(60, 25, 15, 0.9);
+      color: var(--cream);
+      border-color: var(--border-gold);
+    }
+
+    .mantra-select-group {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mantra-select-group label {
+      font-size: 13px;
+      color: var(--antique-gold);
+      font-family: var(--font-title);
+    }
+
+    .custom-select {
+      background: #1e0b06;
+      border: 1px solid var(--border-gold-soft);
+      border-radius: var(--radius-sm);
+      color: var(--cream);
+      padding: 8px 12px;
+      font-family: var(--font-body);
+      font-size: 16px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 36px 0 16px;
+      border-top: 1px solid var(--border-gold-soft);
+      margin-top: 36px;
+      color: var(--cream-muted);
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    footer p span {
+      color: var(--antique-gold);
+    }
+
+    /* Modal / Toast Notifications */
+    .toast-message {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #2b1108;
+      border: 1px solid var(--border-gold);
+      color: var(--cream);
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8), 0 0 16px var(--saffron-glow);
+      font-family: var(--font-title);
+      font-size: 13px;
+      letter-spacing: 0.8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+      z-index: 1000;
+    }
+
+    .toast-message.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 640px) {
+      .app-container {
+        padding: 12px 14px 36px;
+      }
+      .brand-text h1 {
+        font-size: 20px;
+      }
+      .visualizer-stage {
+        height: 310px;
+      }
+      .mandala-wrap {
+        width: 250px;
+        height: 250px;
+      }
+      .mala-circle-container {
+        width: 270px;
+        height: 270px;
+      }
+      .mala-center-dial {
+        width: 140px;
+        height: 140px;
+      }
+      .dial-count {
+        font-size: 32px;
+      }
+      .player-controls-row {
+        gap: 12px;
+      }
+      .play-pause-btn {
+        width: 58px;
+        height: 58px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sacred Border -->
+  <div class="temple-border-strip"></div>
+
+  <div class="app-container">
+
+    <!-- Header -->
+    <header>
+      <div class="brand-group">
+        <div class="sacred-om-badge" id="omBadge" title="Awaken Sacred Sound">ॐ</div>
+        <div class="brand-text">
+          <h1>Anahata <span>अनाहत</span></h1>
+          <p>Devotional Music & Sacred Mantra Sanctuary</p>
+        </div>
+      </div>
+
+      <div class="header-quick-actions">
+        <!-- Tanpura Header Quick Status -->
+        <button class="pill-btn" id="headerTanpuraBtn" title="Toggle Tanpura Drone">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+          <span id="tanpuraHeaderStatus">Tanpura: OFF</span>
+        </button>
+
+        <!-- Sleep Timer Status Button -->
+        <button class="pill-btn" id="headerTimerBtn" title="Sleep / Meditation Timer">
+          <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+          <span id="timerHeaderStatus">Timer: Off</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Sanctum Grid -->
+    <main class="sanctuary-grid">
+
+      <!-- LEFT COLUMN: Music Player, Synthesizer & Visualizer -->
+      <section class="player-section">
+        
+        <div class="card-panel">
+          
+          <!-- Visualizer Sacred Stage -->
+          <div class="visualizer-stage" id="visualizerStage">
+            <canvas id="visualizerCanvas"></canvas>
+
+            <!-- Animated Sacred Geometry Mandala -->
+            <div class="mandala-wrap" id="mandalaWrap">
+              <svg class="mandala-svg" id="mandalaSvg" viewBox="0 0 500 500">
+                <defs>
+                  <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffe28a"/>
+                    <stop offset="50%" stop-color="#d4af37"/>
+                    <stop offset="100%" stop-color="#8c6a15"/>
+                  </linearGradient>
+                  <linearGradient id="saffronGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffaa44"/>
+                    <stop offset="100%" stop-color="#c23b08"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Outer Concentric Rings -->
+                <circle cx="250" cy="250" r="236" fill="none" stroke="url(#goldGrad)" stroke-width="1.8" stroke-dasharray="4,6" opacity="0.6"/>
+                <circle cx="250" cy="250" r="224" fill="none" stroke="url(#goldGrad)" stroke-width="1.2" opacity="0.4"/>
+                <circle cx="250" cy="250" r="200" fill="none" stroke="url(#saffronGrad)" stroke-width="2" opacity="0.7"/>
+
+                <!-- 16 Sacred Lotus Petals Outer -->
+                <g stroke="url(#goldGrad)" fill="rgba(212,175,55,0.04)" stroke-width="1.2">
+                  <path d="M 250,50 Q 275,120 250,160 Q 225,120 250,50 Z" />
+                  <path d="M 250,50 Q 275,120 250,160 Q 225,120 250,50 Z" transform="rotate(22.5 250 250)"/>
+                  <path d="M 250,50 Q 275,120 250,160 Q 225,120 250,50 Z" transform="rotate(45 250 250)"/>
+                  <path d="M 250,50 Q 275,120 250,160 Q 225,120 250,50 Z" transform="rotate(67.5 250 250)"/>
+                  <path d="M 250,50 Q 275,120 250,160 Q 225,120 250,50 Z" transform="rotate(90 250 250)"/>
+                  <path d="M 250,50 Q 275,120 250,160 Q 225,120 250,50 Z" transform="rotate(112.5 250 250)"/>
+                  <path d="M 250,50 Q 275,120 250,160 Q 225,120 250,50 Z" transform="rotate(135 250 250)"/>
+                  <path d="M 250,50 Q 275,120 250,160 Q 225,120 250,50 Z" transform="rotate(157.5 250 250)"/>
+                  <path d="M 250,50 Q 275,120 250,160 Q 225,120 250,50 Z" transform="rotate(180 250 250)"/>
+                  <path d="M 250,50 Q 275,120 250,160 Q 225,120 250,50 Z" transform="rotate(202.5 250 250)"/>
+                  <path d="M 250,50 Q 275,120 250,160 Q 225,120 250,50 Z" transform="rotate(225 250 250)"/>
+                  <path d="M 250,50 Q 275,120 250,160 Q 225,120 250,50 Z" transform="rotate(247.5 250 250)"/>
+                  <path d="M 250,50 Q 275,120 250,160 Q 225,120 250,50 Z" transform="rotate(270 250 250)"/>
+                  <path d="M 250,50 Q 275,120 250,160 Q 225,120 250,50 Z" transform="rotate(292.5 250 250)"/>
+                  <path d="M 250,50 Q 275,120 250,160 Q 225,120 250,50 Z" transform="rotate(315 250 250)"/>
+                  <path d="M 250,50 Q 275,120 250,160 Q 225,120 250,50 Z" transform="rotate(337.5 250 250)"/>
+                </g>
+
+                <!-- Sacred 8-Fold Geometric Star -->
+                <polygon points="250,85 285,190 395,190 305,255 340,360 250,295 160,360 195,255 105,190 215,190" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" opacity="0.75"/>
+                <polygon points="250,85 285,190 395,190 305,255 340,360 250,295 160,360 195,255 105,190 215,190" transform="rotate(45 250 250)" fill="none" stroke="url(#saffronGrad)" stroke-width="1.2" opacity="0.65"/>
+
+                <!-- Inner Intricate Lotus Ring -->
+                <circle cx="250" cy="250" r="110" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" stroke-dasharray="2,4"/>
+                <circle cx="250" cy="250" r="85" fill="none" stroke="url(#saffronGrad)" stroke-width="1"/>
+              </svg>
+            </div>
+
+            <!-- Central Traditional Brass Diya (Oil Lamp) -->
+            <div class="diya-container" id="diyaContainer" title="Sacred Akhand Diya">
+              <div class="flame-aura"></div>
+              <div class="flame-flicker"></div>
+              <div class="flame-wick"></div>
+              
+              <!-- Antique Diya SVG -->
+              <svg class="diya-body-svg" viewBox="0 0 160 80">
+                <defs>
+                  <linearGradient id="brassGrad" x1="0%" y1="0%" x2="100%" y2="80%">
+                    <stop offset="0%" stop-color="#ffd56b"/>
+                    <stop offset="35%" stop-color="#d4af37"/>
+                    <stop offset="70%" stop-color="#916c17"/>
+                    <stop offset="100%" stop-color="#543c08"/>
+                  </linearGradient>
+                  <linearGradient id="oilGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ff7722"/>
+                    <stop offset="100%" stop-color="#691a03"/>
+                  </linearGradient>
+                </defs>
+                <!-- Base pedestal -->
+                <ellipse cx="80" cy="72" rx="35" ry="6" fill="#301205" opacity="0.6"/>
+                <path d="M 60,68 C 65,65 95,65 100,68 L 94,74 C 90,76 70,76 66,74 Z" fill="url(#brassGrad)"/>
+                <path d="M 72,55 L 88,55 L 84,68 L 76,68 Z" fill="url(#brassGrad)"/>
+                <!-- Main Gourd/Bowl -->
+                <path d="M 25,40 C 35,66 125,66 135,40 C 145,28 115,28 80,31 C 45,28 15,28 25,40 Z" fill="url(#brassGrad)" stroke="#ffd76b" stroke-width="0.8"/>
+                <!-- Inner Oil Reservoir -->
+                <ellipse cx="80" cy="34" rx="46" ry="10" fill="url(#oilGrad)"/>
+                <!-- Spout highlight for wick -->
+                <path d="M 76,32 C 78,28 82,28 84,32 Z" fill="#ffd76b"/>
+              </svg>
+            </div>
+
+            <!-- Overlay Meta Elements -->
+            <div class="track-meta-overlay">
+              <div class="raga-badge" id="currentRagaBadge">Raga Bhairav • Morning Meditation</div>
+              <div class="track-status-pill" id="trackStatusPill">Synth Ready</div>
+            </div>
+          </div>
+
+          <!-- Active Track Banner -->
+          <div class="track-info-banner">
+            <h2 id="currentTrackTitle">Om Namah Shivaya</h2>
+            <p id="currentTrackArtist">Divine Cosmic Meditation • Sacred Chant</p>
+          </div>
+
+          <!-- Scrub Timeline -->
+          <div class="timeline-container">
+            <div class="progress-bar-wrap" id="progressBarWrap">
+              <div class="progress-bar-fill" id="progressBarFill"></div>
+            </div>
+            <div class="time-labels">
+              <span id="currentTimeLabel">0:00</span>
+              <span id="durationLabel">2:40</span>
+            </div>
+          </div>
+
+          <!-- Primary Player Controls -->
+          <div class="player-controls-row">
+            <button class="ctrl-btn" id="shuffleBtn" title="Shuffle Tracks">
+              <svg viewBox="0 0 24 24"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
+            </button>
+
+            <button class="ctrl-btn" id="prevBtn" title="Previous Track">
+              <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </button>
+
+            <button class="ctrl-btn play-pause-btn" id="playPauseBtn" title="Play / Pause">
+              <svg id="playIconSvg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="pauseIconSvg" viewBox="0 0 24 24" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+
+            <button class="ctrl-btn" id="nextBtn" title="Next Track">
+              <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+            </button>
+
+            <button class="ctrl-btn" id="loopBtn" title="Loop: All">
+              <svg id="loopIconSvg" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+            </button>
+          </div>
+
+          <!-- Secondary Row: Volume Slider -->
+          <div class="secondary-controls-row">
+            <div class="volume-group">
+              <svg id="volumeIcon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+              <input type="range" class="custom-slider" id="masterVolumeSlider" min="0" max="1" step="0.01" value="0.8" title="Master Volume">
+            </div>
+
+            <div style="font-size:13px; color:var(--cream-muted);">
+              Temple Reverb: <span style="color:var(--antique-gold);">Active</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Built-in Continuous Tanpura Synthesizer Unit -->
+        <div class="tanpura-box">
+          <div class="tanpura-meta">
+            <div class="tanpura-icon-badge">ॐ</div>
+            <div>
+              <div style="font-family:var(--font-title); font-size:15px; color:var(--antique-gold); letter-spacing:1px;">
+                Tanpura Drone (तंबूरा)
+              </div>
+              <div style="font-size:12px; color:var(--cream-muted);">
+                Tuning: Sa - Pa - Sa (C# / 138.6 Hz)
+              </div>
+              <div class="tanpura-strings-indicator" id="tanpuraStringsRow">
+                <div class="string-dot" id="tString0" title="Pa (First string)"></div>
+                <div class="string-dot" id="tString1" title="Sa (Middle string)"></div>
+                <div class="string-dot" id="tString2" title="Sa (Middle string)"></div>
+                <div class="string-dot" id="tString3" title="Kharaj Sa (Low bass string)"></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:16px;">
+            <div style="display:flex; align-items:center; gap:8px; width:100px;">
+              <input type="range" class="custom-slider" id="tanpuraVolSlider" min="0" max="1" step="0.02" value="0.65" title="Tanpura Volume">
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="tanpuraToggle">
+              <span class="slider-toggle"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Sleep / Meditation Timer Box -->
+        <div class="timer-strip">
+          <div class="timer-label-group">
+            <svg style="width:18px; height:18px; fill:currentColor;" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7V7z"/></svg>
+            <span>Meditation Timer</span>
+            <span id="activeTimerCountdown" style="color:var(--saffron-bright); font-family:monospace; font-size:13px; margin-left:4px;"></span>
+          </div>
+          <div class="timer-buttons-row">
+            <button class="timer-chip" data-min="10">10m</button>
+            <button class="timer-chip" data-min="20">20m</button>
+            <button class="timer-chip" data-min="30">30m</button>
+            <button class="timer-chip" data-min="60">60m</button>
+            <button class="timer-chip" id="timerCancelBtn" style="display:none; color:var(--accent-red); border-color:var(--accent-red);">Off</button>
+          </div>
+        </div>
+
+        <!-- Playlist Directory & Upload Section -->
+        <div class="card-panel playlist-wrapper">
+          <div class="section-header-row">
+            <h3>
+              <svg style="width:18px;height:18px;fill:currentColor;" viewBox="0 0 24 24"><path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z"/></svg>
+              Devotional Playlist
+            </h3>
+            <div>
+              <label class="upload-btn-label" for="fileUploadInput">
+                <svg style="width:14px;height:14px;fill:currentColor;" viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg>
+                Upload Audio
+              </label>
+              <input type="file" id="fileUploadInput" accept="audio/*" multiple>
+            </div>
+          </div>
+
+          <div class="playlist-list" id="playlistContainer">
+            <!-- Playlist items injected dynamically -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- RIGHT COLUMN: Synchronized Lyrics & Interactive 108-Japamala -->
+      <section class="lyrics-japamala-section">
+        
+        <div class="card-panel">
+          
+          <!-- Tab Navigation -->
+          <div class="tabs-header">
+            <button class="tab-nav-btn active" id="tabBtnLyrics" data-tab="tabLyrics">
+              <svg style="width:16px;height:16px;fill:currentColor;" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+              Sacred Lyrics & Meaning
+            </button>
+            <button class="tab-nav-btn" id="tabBtnMala" data-tab="tabMala">
+              <svg style="width:16px;height:16px;fill:currentColor;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="5" cy="12" r="2"/></svg>
+              108-Bead Japamala
+            </button>
+          </div>
+
+          <!-- TAB 1: Synchronized Lyrics -->
+          <div class="tab-pane active" id="tabLyrics">
+            <div style="margin-bottom:12px; font-size:13px; color:var(--cream-muted); display:flex; justify-content:space-between; align-items:center;">
+              <span>Real-time Verse Synchronization</span>
+              <span style="color:var(--saffron); font-size:12px;">● Live Highlighting</span>
+            </div>
+            <div class="lyrics-scroll-box" id="lyricsScrollBox">
+              <!-- Lyrics cards dynamically populated -->
+            </div>
+          </div>
+
+          <!-- TAB 2: Interactive 108-Bead Japamala (Chanting Counter) -->
+          <div class="tab-pane" id="tabMala">
+            <div class="mala-stage">
+              
+              <!-- Mantra Selector -->
+              <div class="mantra-select-group">
+                <label for="mantraSelect">Active Chanting Mantra</label>
+                <select class="custom-select" id="mantraSelect">
+                  <option value="Om Namah Shivaya">ॐ नमः शिवाय (Om Namah Shivaya)</option>
+                  <option value="Hare Krishna Hare Rama">हरे कृष्ण हरे कृष्ण (Maha Mantra)</option>
+                  <option value="Shri Ram Jai Ram">श्री राम जय राम जय जय राम (Rama Taraka)</option>
+                  <option value="Gayatri Mantra">ॐ भूर्भुवः स्वः (Gayatri Mantra)</option>
+                  <option value="Maha Mrityunjaya Mantra">ॐ त्र्यम्बकं यजामहे (Maha Mrityunjaya)</option>
+                  <option value="Om Gam Ganapataye Namaha">ॐ गं गणपतये नमः (Ganesha Mantra)</option>
+                </select>
+              </div>
+
+              <!-- Interactive 108-Bead Circular Graphic -->
+              <div class="mala-circle-container">
+                <svg id="malaSvg" viewBox="0 0 320 320">
+                  <!-- Beads rendered via JavaScript -->
+                </svg>
+
+                <!-- Center Touch / Click Dial -->
+                <div class="mala-center-dial" id="malaCenterDial" title="Click or Press Spacebar to Chant">
+                  <div class="dial-count" id="malaBeadCount">0</div>
+                  <div class="dial-total">/ 108 BEADS</div>
+                  <div class="dial-sub">Tap to Chant</div>
+                </div>
+              </div>
+
+              <!-- Mala Statistics -->
+              <div class="mala-stats-row">
+                <div class="mala-stat-card">
+                  <span>Malas Completed</span>
+                  <strong id="malaRoundsCompleted">0</strong>
+                </div>
+                <div class="mala-stat-card">
+                  <span>Total Chants</span>
+                  <strong id="totalChantsCount">0</strong>
+                </div>
+              </div>
+
+              <!-- Mala Actions -->
+              <div class="mala-actions-row">
+                <button class="btn-mala-action btn-chant" id="malaChantBtn">
+                  <svg style="width:18px;height:18px;fill:currentColor;" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+                  Chant (Space)
+                </button>
+                <button class="btn-mala-action btn-reset-mala" id="malaBellToggleBtn" title="Temple Bell Ghanti On/Off">
+                  🔔 Bell: ON
+                </button>
+                <button class="btn-mala-action btn-reset-mala" id="malaResetBtn" title="Reset Counter">
+                  ↺ Reset
+                </button>
+              </div>
+
+              <div style="font-size:12px; color:var(--cream-muted); text-align:center; margin-top:4px;">
+                Tip: Press <kbd style="background:#3a1608; border:1px solid #7c3b16; padding:2px 6px; border-radius:4px; color:#fff;">Spacebar</kbd> anywhere to count beads with sacred temple bell chime.
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>✦ <span>Anahata Devotional Music Sanctuary</span> • Pure Web Audio Synthesizer & Vedic Meditation ✦</p>
+      <p style="margin-top:6px; font-size:12px; opacity:0.75;">May all beings in all realms be peaceful and free • ॐ शान्तिः शान्तिः शान्तिः</p>
+    </footer>
+
+  </div>
+
+  <!-- Bottom Decorative Border -->
+  <div class="temple-border-strip"></div>
+
+  <!-- Toast Notification element -->
+  <div class="toast-message" id="toastMessage">
+    <span id="toastIcon">🪔</span>
+    <span id="toastText">Divine Sound Initialized</span>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT APPLICATION CORE LOGIC           -->
+  <!-- ========================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================
+       * 1. BUILT-IN DEVOTIONAL TRACKS & COMPOSITIONS
+       * Raga notes, durations, tempos, and synchronized verses
+       * ======================================================== */
+      const BUILTIN_TRACKS = [
+        {
+          id: "om_namah_shivaya",
+          title: "Om Namah Shivaya",
+          subtitle: "Morning Meditation • Sacred Shiva Dhyana",
+          raga: "Raga Bhairav • Morning Meditation",
+          bpm: 68,
+          duration: 160,
+          isSynth: true,
+          // Raga Bhairav notes: C# root = 138.59, D (Komal Re) = 146.83, E (Shuddha Ga) = 164.81, 
+          // F (Shuddha Ma) = 174.61, G (Pa) = 196.00, G# (Komal Dha) = 207.65, B (Shuddha Ni) = 246.94
+          // Note frequencies tuned in octave 4 (root Sa = 277.18 C#4)
+          melody: [
+            { note: 277.18, dur: 2.0 }, // Sa
+            { note: 293.66, dur: 1.0 }, // Komal Re
+            { note: 329.63, dur: 1.5 }, // Ga
+            { note: 349.23, dur: 1.5 }, // Ma
+            { note: 392.00, dur: 3.0 }, // Pa
+            { note: 415.30, dur: 1.5 }, // Komal Dha
+            { note: 392.00, dur: 1.5 }, // Pa
+            { note: 349.23, dur: 1.5 }, // Ma
+            { note: 329.63, dur: 2.0 }, // Ga
+            { note: 293.66, dur: 2.5 }, // Komal Re
+            { note: 277.18, dur: 4.0 }, // Sa
+            { note: 246.94, dur: 2.0 }, // Lower Ni
+            { note: 277.18, dur: 4.0 }  // Sa
+          ],
+          percussionPattern: [1, 0, 0.5, 0, 0.8, 0, 0.4, 0], // Theka
+          lyrics: [
+            {
+              start: 0,
+              end: 38,
+              devanagari: "ॐ नमः शिवाय, ॐ नमः शिवाय\nहर हर भोला नमः शिवाय",
+              transliteration: "Om Namah Shivaya, Om Namah Shivaya / Hara Hara Bhola Namah Shivaya",
+              meaning: "I bow to Shiva, the supreme auspicious light and tranquil essence of the universe. Adorations to the innocent and infinitely compassionate Lord."
+            },
+            {
+              start: 38,
+              end: 78,
+              devanagari: "जटाटवीगलज्जलप्रवाहपावितस्थले\nगलेऽवलम्ब्य लम्बितां भुजङ्गतुङ्गमालिकाम्",
+              transliteration: "Jataataveegala-jjalapravaha-paavitasthale / Gale'valambya lambitaam bhujangatungamaalikaam",
+              meaning: "With his neck consecrated by the divine waters of the heavenly Ganga flowing from his cosmic matted locks, adorning the majestic serpent garland."
+            },
+            {
+              start: 78,
+              end: 118,
+              devanagari: "डडमड्डमड्डमड्डमन्निनादवड्डमर्वयं\nचकार चण्डताण्डवं तनोतु नः शिवः शिवम्",
+              transliteration: "Damaddamad-damaddaman-ninaadavaddamarvayam / Chakaara chandataandavam tanotu nah shivah shivam",
+              meaning: "Resounding with the ecstasy of the rhythmic damaru drum, Lord Shiva performs his sacred cosmic dance. May he bestow auspiciousness upon all."
+            },
+            {
+              start: 118,
+              end: 160,
+              devanagari: "कर्पूरगौरं करुणावतारं संसारसारम्\nभुजगेन्द्रहारम् सदावसन्तं हृदयारविन्दे\nभवं भवानीसहितं नमामि",
+              transliteration: "Karpura-gauram karunavataram samsara-saram / Bhujagendra-haram sadavasantam hridayaravinde / Bhavam bhavanisahitam namami",
+              meaning: "Pure white as camphor, embodiment of boundless grace, the quintessence of creation. Ever residing in the lotus of the heart, I bow to Shiva united with Devi Bhavani."
+            }
+          ]
+        },
+        {
+          id: "hare_krishna",
+          title: "Hare Krishna Hare Rama",
+          subtitle: "Evening Kirtan • Maha Mantra of Joy",
+          raga: "Raga Yaman • Evening Kirtan",
+          bpm: 80,
+          duration: 170,
+          isSynth: true,
+          // Raga Yaman notes: Root Sa = 261.63 (C4). Ni' (246.94), Re (293.66), Ga (329.63), 
+          // Tivra Ma (369.99), Pa (392.00), Dha (440.00), Ni (493.88), Sa' (523.25)
+          melody: [
+            { note: 246.94, dur: 1.0 }, // Ni'
+            { note: 293.66, dur: 1.0 }, // Re
+            { note: 329.63, dur: 2.0 }, // Ga
+            { note: 369.99, dur: 1.0 }, // tMa
+            { note: 392.00, dur: 1.5 }, // Pa
+            { note: 440.00, dur: 1.5 }, // Dha
+            { note: 493.88, dur: 2.0 }, // Ni
+            { note: 523.25, dur: 3.0 }, // Sa'
+            { note: 493.88, dur: 1.5 }, // Ni
+            { note: 440.00, dur: 1.5 }, // Dha
+            { note: 392.00, dur: 2.0 }, // Pa
+            { note: 329.63, dur: 1.5 }, // Ga
+            { note: 293.66, dur: 1.5 }, // Re
+            { note: 261.63, dur: 3.5 }  // Sa
+          ],
+          percussionPattern: [1, 0.4, 0.7, 0.4, 1, 0.4, 0.6, 0.3],
+          lyrics: [
+            {
+              start: 0,
+              end: 42,
+              devanagari: "हरे कृष्ण हरे कृष्ण, कृष्ण कृष्ण हरे हरे\nहरे राम हरे राम, राम राम हरे हरे",
+              transliteration: "Hare Krishna Hare Krishna, Krishna Krishna Hare Hare / Hare Rama Hare Rama, Rama Rama Hare Hare",
+              meaning: "O Divine internal energy of God (Hara/Radha), O All-Attractive Lord Krishna, O Supreme Reservoir of eternal joy Rama! Please engage me in pure loving service."
+            },
+            {
+              start: 42,
+              end: 85,
+              devanagari: "राधे राधे गोविन्द, गोविन्द राधे\nगोपाल राधा रमण हरि बोल",
+              transliteration: "Radhe Radhe Govinda, Govinda Radhe / Gopala Radha Ramana Hari Bol",
+              meaning: "Chant the sacred names of Radha and Govinda! Sing the glories of Gopala, the protector of pure souls and the beloved of divine love."
+            },
+            {
+              start: 85,
+              end: 128,
+              devanagari: "श्री कृष्ण चैतन्य प्रभु नित्यानन्द\nश्री अद्वैत गदाधर श्रीवासादि गौर भक्तवृन्द",
+              transliteration: "Shri Krishna Chaitanya Prabhu Nityananda / Shri Advaita Gadadhara Shrivasadi Gaura Bhaktavrinda",
+              meaning: "I offer my humble pranams unto Lord Chaitanya, Lord Nityananda, Advaita Acharya, and all the radiant embodiments of devotion."
+            },
+            {
+              start: 128,
+              end: 170,
+              devanagari: "हरे कृष्ण हरे कृष्ण, कृष्ण कृष्ण हरे हरे\nहरे राम हरे राम, राम राम हरे हरे",
+              transliteration: "Hare Krishna Hare Krishna, Krishna Krishna Hare Hare / Hare Rama Hare Rama, Rama Rama Hare Hare",
+              meaning: "The Maha-Mantra: transcendent medicine for the soul in this age of turbulence, clearing the dust from the mirror of consciousness."
+            }
+          ]
+        },
+        {
+          id: "shri_ram",
+          title: "Shri Ram Jai Ram",
+          subtitle: "Peaceful Chant • Rama Taraka Mantra",
+          raga: "Raga Bhupali • Peaceful Chant",
+          bpm: 72,
+          duration: 155,
+          isSynth: true,
+          // Raga Bhupali: Sa, Re, Ga, Pa, Dha, Sa' (Pentatonic)
+          // Sa = 277.18 (C#4), Re = 311.13, Ga = 349.23, Pa = 415.30, Dha = 466.16, Sa' = 554.37
+          melody: [
+            { note: 277.18, dur: 1.5 }, // Sa
+            { note: 311.13, dur: 1.5 }, // Re
+            { note: 349.23, dur: 3.0 }, // Ga
+            { note: 311.13, dur: 1.0 }, // Re
+            { note: 349.23, dur: 1.5 }, // Ga
+            { note: 415.30, dur: 3.5 }, // Pa
+            { note: 466.16, dur: 2.0 }, // Dha
+            { note: 415.30, dur: 1.5 }, // Pa
+            { note: 349.23, dur: 2.0 }, // Ga
+            { note: 311.13, dur: 2.0 }, // Re
+            { note: 277.18, dur: 4.0 }  // Sa
+          ],
+          percussionPattern: [1, 0, 0.6, 0, 0.9, 0, 0.5, 0],
+          lyrics: [
+            {
+              start: 0,
+              end: 38,
+              devanagari: "श्री राम जय राम जय जय राम\nश्री राम जय राम जय जय राम",
+              transliteration: "Shri Ram Jai Ram Jai Jai Ram / Shri Ram Jai Ram Jai Jai Ram",
+              meaning: "Victory unto Lord Rama, embodiment of Dharma, truth, nobility, and sublime inner peace. May the light of righteousness reign in our minds."
+            },
+            {
+              start: 38,
+              end: 78,
+              devanagari: "रघुपति राघव राजा राम\nपतित पावन सीता राम",
+              transliteration: "Raghupati Raghava Raja Ram / Patita Pavana Sita Ram",
+              meaning: "King of the Raghu lineage, Lord Rama, redeemer and uplifter of all who struggle. Salutations to the divine presence of Sita and Rama."
+            },
+            {
+              start: 78,
+              end: 118,
+              devanagari: "सुन्दर विग्रह मेघश्याम\nगङ्गा तुलसी शालग्राम",
+              transliteration: "Sundara Vigraha Megha Shyama / Ganga Tulasi Shalagrama",
+              meaning: "Possessing an enchanting form like a dark raincloud bringing relief, honored alongside the holy Ganga river, sacred Tulasi, and Shalagrama."
+            },
+            {
+              start: 118,
+              end: 155,
+              devanagari: "ईश्वर अल्लाह तेरो नाम\nसबको सन्मति दे भगवान",
+              transliteration: "Ishwar Allah Tero Naam / Sabko Sanmati De Bhagwan",
+              meaning: "All sacred names praise the one Supreme Divinity. Bless every human heart with wisdom, harmony, and mutual compassion."
+            }
+          ]
+        },
+        {
+          id: "om_jai_jagdish",
+          title: "Om Jai Jagdish Hare",
+          subtitle: "Universal Aarti • Hymn of Thanksgiving",
+          raga: "Aarti Melody • Khamaj / Bilawal",
+          bpm: 84,
+          duration: 165,
+          isSynth: true,
+          // Notes: Sa Re Ga Ma Pa Dha Ni
+          melody: [
+            { note: 261.63, dur: 1.0 }, // Sa
+            { note: 293.66, dur: 1.0 }, // Re
+            { note: 329.63, dur: 1.5 }, // Ga
+            { note: 349.23, dur: 1.5 }, // Ma
+            { note: 392.00, dur: 2.0 }, // Pa
+            { note: 392.00, dur: 1.0 }, // Pa
+            { note: 440.00, dur: 1.0 }, // Dha
+            { note: 392.00, dur: 1.0 }, // Pa
+            { note: 349.23, dur: 1.0 }, // Ma
+            { note: 329.63, dur: 2.0 }, // Ga
+            { note: 293.66, dur: 1.5 }, // Re
+            { note: 261.63, dur: 3.5 }  // Sa
+          ],
+          percussionPattern: [1, 0.5, 0.8, 0.4, 1, 0.6, 0.7, 0.3],
+          lyrics: [
+            {
+              start: 0,
+              end: 40,
+              devanagari: "ॐ जय जगदीश हरे, स्वामी जय जगदीश हरे\nभक्त जनों के संकट क्षण में दूर करे",
+              transliteration: "Om Jai Jagdish Hare, Swami Jai Jagdish Hare / Bhakta Janon Ke Sankat Kshan Mein Door Kare",
+              meaning: "Glory, eternal glory to You, O Lord of the Universe! In an instant, You dispel the tribulations and sorrow of sincere seekers."
+            },
+            {
+              start: 40,
+              end: 80,
+              devanagari: "जो ध्यावे फल पावे, दुःख बिनसे मन का\nसुख सम्पत्ति घर आवे, कष्ट मिटे तन का",
+              transliteration: "Jo Dhyave Phal Pave, Dukh Binse Man Ka / Sukh Sampatti Ghar Aave, Kasht Mite Tan Ka",
+              meaning: "Whoever meditates on Your glory attains auspicious fruit; anguish of the soul dissolves, and inner peace and well-being blossom."
+            },
+            {
+              start: 80,
+              end: 122,
+              devanagari: "मात-पिता तुम मेरे, शरण गहूँ किसकी\nतुम बिन और न दूजा, आस करूँ जिसकी",
+              transliteration: "Maat-Pita Tum Mere, Sharan Gahoon Kiski / Tum Bin Aur Na Dooja, Aas Karoon Jiski",
+              meaning: "You alone are my Mother and Father; whose shelter else could I ever seek? Without You, there is none other in whom my soul puts eternal trust."
+            },
+            {
+              start: 122,
+              end: 165,
+              devanagari: "तुम पूरण परमात्मा, तुम अन्तर्यामी\nपारब्रह्म परमेश्वर, तुम सब के स्वामी",
+              transliteration: "Tum Pooran Paramatma, Tum Antaryami / Parbrahma Parameshwar, Tum Sab Ke Swami",
+              meaning: "You are the complete Supreme Reality, the Indweller of all hearts. Transcendent Supreme Brahman, eternal Guide and Guardian of all."
+            }
+          ]
+        },
+        {
+          id: "gayatri_mantra",
+          title: "Gayatri Mantra",
+          subtitle: "Serene Dawn Chant • Vedic Illumination",
+          raga: "Vedic Chant • Serene Dawn Cadence",
+          bpm: 60,
+          duration: 150,
+          isSynth: true,
+          // Meditative Vedic 3-tone / 4-tone recitation scale
+          melody: [
+            { note: 261.63, dur: 3.0 }, // Sa (Om)
+            { note: 261.63, dur: 1.5 }, // Sa (Bhur)
+            { note: 293.66, dur: 1.5 }, // Re (Bhuvah)
+            { note: 329.63, dur: 3.0 }, // Ga (Swah)
+            { note: 293.66, dur: 1.5 }, // Re (Tat)
+            { note: 329.63, dur: 1.5 }, // Ga (Sa)
+            { note: 349.23, dur: 2.0 }, // Ma (vi)
+            { note: 329.63, dur: 1.5 }, // Ga (tur)
+            { note: 293.66, dur: 1.5 }, // Re (va)
+            { note: 329.63, dur: 2.0 }, // Ga (re)
+            { note: 293.66, dur: 1.5 }, // Re (nyam)
+            { note: 261.63, dur: 4.0 }  // Sa
+          ],
+          percussionPattern: [0.8, 0, 0.4, 0, 0.7, 0, 0.3, 0],
+          lyrics: [
+            {
+              start: 0,
+              end: 36,
+              devanagari: "ॐ भूर्भुवः स्वः\nतत्सवितुर्वरेण्यं",
+              transliteration: "Om Bhur Bhuvah Swah / Tat Savitur Varenyam",
+              meaning: "We contemplate the eternal cosmic ground of being that permeates the physical realm (Bhur), the subtle vital realm (Bhuvah), and the celestial realm (Swah). May we adore that supreme divine brilliance of the spiritual Sun."
+            },
+            {
+              start: 36,
+              end: 74,
+              devanagari: "भर्गो देवस्य धीमहि\nधियो यो नः प्रचोदयात्",
+              transliteration: "Bhargo Devasya Dheemahi / Dhiyo Yo Nah Prachodayat",
+              meaning: "We meditate upon the transcendental effulgence of that Divine Reality. May that supreme light awaken, enlighten, and inspire our intellect toward pure wisdom."
+            },
+            {
+              start: 74,
+              end: 112,
+              devanagari: "ॐ आपो ज्योती रसोऽमृतं ब्रह्म\nभूर्भुवः स्वरोम्",
+              transliteration: "Om Apo Jyoti Raso'mritam Brahma / Bhur Bhuvas Svar Om",
+              meaning: "Om is the primordial water of life, the infinite light, the essence of bliss, the nectar of immortality, the supreme Brahman pervading all realms."
+            },
+            {
+              start: 112,
+              end: 150,
+              devanagari: "ॐ शान्तिः शान्तिः शान्तिः\nसर्वम् शिवमयं जगत्",
+              transliteration: "Om Shantih Shantih Shantih / Sarvam Shivamayam Jagat",
+              meaning: "Peace within our mind and body, peace in our environment and relationships, peace throughout the cosmos. All existence is enveloped in auspicious grace."
+            }
+          ]
+        }
+      ];
+
+      /* ========================================================
+       * 2. STATE MANAGEMENT
+       * ======================================================== */
+      const state = {
+        playlist: [...BUILTIN_TRACKS],
+        currentTrackIndex: 0,
+        isPlaying: false,
+        currentTime: 0,
+        duration: 160,
+        masterVolume: 0.8,
+        isMuted: false,
+        loopMode: 'all', // 'none' | 'all' | 'single'
+        isShuffle: false,
+        
+        // Tanpura
+        isTanpuraOn: false,
+        tanpuraVolume: 0.65,
+        tanpuraPluckIndex: 0,
+
+        // Sleep Timer
+        timerRemainingSec: null,
+        timerIntervalId: null,
+
+        // Japamala
+        malaCount: 0,
+        totalMalasCompleted: 0,
+        totalChantsCount: 0,
+        isBellSoundOn: true
+      };
+
+      /* ========================================================
+       * 3. WEB AUDIO API SYNTHESIZER ENGINE
+       * Pristine tone generators for Bansuri/Harmonium, Tanpura,
+       * Percussion (Tabla/Manjira), and Sacred Temple Bell (Ghanti)
+       * ======================================================== */
+      let audioCtx = null;
+      let masterGainNode = null;
+      let reverbNode = null;
+      let analyserNode = null;
+      let synthGainNode = null;
+      let tanpuraGainNode = null;
+      let bellGainNode = null;
+
+      // Active synthesizer playback timer variables
+      let synthPlaybackRafId = null;
+      let lastAudioTickTime = 0;
+      let melodyNoteIndex = 0;
+      let nextNoteStartTime = 0;
+      let percussionStepIndex = 0;
+      let nextPercussionTime = 0;
+      let tanpuraTimerId = null;
+
+      // HTML5 Audio element for user uploaded audio files
+      let userAudioElement = null;
+      let userAudioSourceNode = null;
+
+      function initAudioContext() {
+        if (audioCtx) {
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          return;
+        }
+
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+
+        // 1. Analyser Node for Visualizer
+        analyserNode = audioCtx.createAnalyser();
+        analyserNode.fftSize = 256;
+        analyserNode.smoothingTimeConstant = 0.82;
+
+        // 2. Master Gain
+        masterGainNode = audioCtx.createGain();
+        masterGainNode.gain.setValueAtTime(state.masterVolume, audioCtx.currentTime);
+
+        // 3. Sacred Temple Reverb Convolver
+        reverbNode = createTempleReverb(audioCtx, 2.6, 2.2);
+
+        // 4. Sub Gains
+        synthGainNode = audioCtx.createGain();
+        synthGainNode.gain.setValueAtTime(0.75, audioCtx.currentTime);
+
+        tanpuraGainNode = audioCtx.createGain();
+        tanpuraGainNode.gain.setValueAtTime(state.tanpuraVolume, audioCtx.currentTime);
+
+        bellGainNode = audioCtx.createGain();
+        bellGainNode.gain.setValueAtTime(0.85, audioCtx.currentTime);
+
+        // Routing:
+        // Source nodes -> SubGains -> Reverb & Dry -> MasterGain -> Analyser -> Destination
+        synthGainNode.connect(reverbNode);
+        synthGainNode.connect(masterGainNode);
+
+        tanpuraGainNode.connect(reverbNode);
+        tanpuraGainNode.connect(masterGainNode);
+
+        bellGainNode.connect(reverbNode);
+        bellGainNode.connect(masterGainNode);
+
+        reverbNode.connect(masterGainNode);
+        masterGainNode.connect(analyserNode);
+        analyserNode.connect(audioCtx.destination);
+      }
+
+      // Algorithmic Temple Reverb Impulse Response
+      function createTempleReverb(ctx, duration, decay) {
+        const rate = ctx.sampleRate;
+        const length = Math.floor(rate * duration);
+        const impulse = ctx.createBuffer(2, length, rate);
+        const left = impulse.getChannelData(0);
+        const right = impulse.getChannelData(1);
+
+        for (let i = 0; i < length; i++) {
+          const envelope = Math.pow(1 - i / length, decay);
+          left[i] = (Math.random() * 2 - 1) * envelope;
+          right[i] = (Math.random() * 2 - 1) * envelope;
+        }
+
+        const convolver = ctx.createConvolver();
+        convolver.buffer = impulse;
+        return convolver;
+      }
+
+      /* --------------------------------------------------------
+       * Synthesizer Voice 1: Harmonium & Bansuri Flute Hybrid
+       * -------------------------------------------------------- */
+      function playDevotionalLeadNote(freq, durationSec) {
+        if (!audioCtx || !state.isPlaying) return;
+        const now = audioCtx.currentTime;
+
+        // 1. Harmonium Body (Rich saw oscillator + filtered resonance)
+        const sawOsc = audioCtx.createOscillator();
+        sawOsc.type = 'sawtooth';
+        sawOsc.frequency.setValueAtTime(freq, now);
+
+        const harmFilter = audioCtx.createBiquadFilter();
+        harmFilter.type = 'lowpass';
+        harmFilter.frequency.setValueAtTime(1100, now);
+        harmFilter.Q.setValueAtTime(2.2, now);
+
+        // 2. Bansuri Flute Overtone (Sine + gentle vibrato)
+        const sineOsc = audioCtx.createOscillator();
+        sineOsc.type = 'sine';
+        sineOsc.frequency.setValueAtTime(freq, now);
+
+        // Vibrato LFO
+        const lfo = audioCtx.createOscillator();
+        lfo.type = 'sine';
+        lfo.frequency.setValueAtTime(5.2, now); // 5.2 Hz gentle Indian vibrato
+        const lfoGain = audioCtx.createGain();
+        lfoGain.gain.setValueAtTime(freq * 0.012, now); // vibrato depth
+        lfo.connect(sineOsc.frequency);
+        lfo.start(now);
+
+        // Note Envelope
+        const noteGain = audioCtx.createGain();
+        noteGain.gain.setValueAtTime(0.0001, now);
+        // Soft meditative attack (meend/glide feel)
+        noteGain.gain.exponentialRampToValueAtTime(0.45, now + 0.12);
+        // Sustain
+        noteGain.gain.setValueAtTime(0.4, now + durationSec * 0.7);
+        // Release
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+        // Route
+        sawOsc.connect(harmFilter);
+        harmFilter.connect(noteGain);
+        sineOsc.connect(noteGain);
+        noteGain.connect(synthGainNode);
+
+        sawOsc.start(now);
+        sineOsc.start(now);
+        sawOsc.stop(now + durationSec + 0.1);
+        sineOsc.stop(now + durationSec + 0.1);
+        lfo.stop(now + durationSec + 0.1);
+      }
+
+      /* --------------------------------------------------------
+       * Synthesizer Voice 2: Gentle Percussion (Tabla & Manjira)
+       * -------------------------------------------------------- */
+      function playPercussionHit(intensity) {
+        if (!audioCtx || !state.isPlaying) return;
+        const now = audioCtx.currentTime;
+
+        // A. Tabla Bayan (Bass Dagga pitch drop)
+        const daggaOsc = audioCtx.createOscillator();
+        daggaOsc.type = 'sine';
+        daggaOsc.frequency.setValueAtTime(110, now);
+        daggaOsc.frequency.exponentialRampToValueAtTime(55, now + 0.18);
+
+        const daggaGain = audioCtx.createGain();
+        daggaGain.gain.setValueAtTime(0.35 * intensity, now);
+        daggaGain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+
+        daggaOsc.connect(daggaGain);
+        daggaGain.connect(synthGainNode);
+        daggaOsc.start(now);
+        daggaOsc.stop(now + 0.28);
+
+        // B. Manjira (Sweet Brass Chime on strong beats)
+        if (intensity >= 0.75) {
+          const chimeFreqs = [2850, 3740, 4820];
+          chimeFreqs.forEach((f, idx) => {
+            const bellOsc = audioCtx.createOscillator();
+            bellOsc.type = 'sine';
+            bellOsc.frequency.setValueAtTime(f, now);
+
+            const bGain = audioCtx.createGain();
+            bGain.gain.setValueAtTime(0.04 * (1 - idx * 0.25), now);
+            bGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+
+            bellOsc.connect(bGain);
+            bGain.connect(synthGainNode);
+            bellOsc.start(now);
+            bellOsc.stop(now + 1.3);
+          });
+        }
+      }
+
+      /* --------------------------------------------------------
+       * Synthesizer Voice 3: Continuous Tanpura Drone
+       * Strings: 1: Pa (196 Hz) | 2 & 3: Sa (277.18 Hz) | 4: Low Sa (138.59 Hz)
+       * -------------------------------------------------------- */
+      const TANPURA_PITCHES = [196.00, 277.18, 277.18, 138.59]; // Pa, Sa, Sa, Kharaj Sa
+
+      function startTanpuraEngine() {
+        if (!state.isTanpuraOn) return;
+        initAudioContext();
+        pluckNextTanpuraString();
+      }
+
+      function pluckNextTanpuraString() {
+        if (!state.isTanpuraOn || !audioCtx) return;
+
+        const stringIdx = state.tanpuraPluckIndex % 4;
+        const freq = TANPURA_PITCHES[stringIdx];
+        const now = audioCtx.currentTime;
+
+        // Visual string pluck animation
+        updateTanpuraVisuals(stringIdx);
+
+        // Dual detuned saw oscillators for rich jawari buzz
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        osc1.type = 'sawtooth';
+        osc2.type = 'triangle';
+        osc1.frequency.setValueAtTime(freq, now);
+        osc2.frequency.setValueAtTime(freq * 1.002, now); // 2 cents detune for rich resonance
+
+        // Resonant dynamic jawari filter (simulating cotton thread on bridge)
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1600, now);
+        filter.frequency.exponentialRampToValueAtTime(450, now + 2.8);
+        filter.Q.setValueAtTime(4.0, now);
+
+        // String Pluck Envelope
+        const pluckGain = audioCtx.createGain();
+        pluckGain.gain.setValueAtTime(0.001, now);
+        pluckGain.gain.linearRampToValueAtTime(0.32, now + 0.08); // warm finger pluck
+        pluckGain.gain.exponentialRampToValueAtTime(0.001, now + 3.8); // long shimmer
+
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(pluckGain);
+        pluckGain.connect(tanpuraGainNode);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + 4.0);
+        osc2.stop(now + 4.0);
+
+        state.tanpuraPluckIndex = (state.tanpuraPluckIndex + 1) % 4;
+
+        // Schedule next string pluck with authentic tempo (~1.25s per string)
+        tanpuraTimerId = setTimeout(pluckNextTanpuraString, 1250);
+      }
+
+      function stopTanpuraEngine() {
+        if (tanpuraTimerId) {
+          clearTimeout(tanpuraTimerId);
+          tanpuraTimerId = null;
+        }
+        clearTanpuraVisuals();
+      }
+
+      function updateTanpuraVisuals(index) {
+        for (let i = 0; i < 4; i++) {
+          const dot = document.getElementById(`tString${i}`);
+          if (dot) {
+            if (i === index) dot.classList.add('plucked');
+            else dot.classList.remove('plucked');
+          }
+        }
+      }
+
+      function clearTanpuraVisuals() {
+        for (let i = 0; i < 4; i++) {
+          const dot = document.getElementById(`tString${i}`);
+          if (dot) dot.classList.remove('plucked');
+        }
+      }
+
+      /* --------------------------------------------------------
+       * Synthesizer Voice 4: Sacred Temple Bell (Ghanti)
+       * Rich metallic harmonics for Japamala bead counting
+       * -------------------------------------------------------- */
+      function playTempleBellChime() {
+        if (!state.isBellSoundOn) return;
+        initAudioContext();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        // Traditional bronze bell modal frequencies
+        const partials = [
+          { f: 587.33, g: 0.55, d: 2.8 }, // Fundamental D5
+          { f: 1174.66, g: 0.35, d: 2.2 }, // Octave
+          { f: 1762.00, g: 0.25, d: 1.8 }, // Tierce
+          { f: 2350.00, g: 0.15, d: 1.2 }, // Quint
+          { f: 3520.00, g: 0.08, d: 0.8 }  // Shimmer
+        ];
+
+        partials.forEach(p => {
+          const osc = audioCtx.createOscillator();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(p.f, now);
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(p.g, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + p.d);
+
+          osc.connect(gain);
+          gain.connect(bellGainNode);
+
+          osc.start(now);
+          osc.stop(now + p.d + 0.1);
+        });
+      }
+
+      /* ========================================================
+       * 4. PLAYBACK ENGINE & TIME SCHEDULING
+       * ======================================================== */
+      function startTrackPlayback() {
+        initAudioContext();
+        const currentTrack = state.playlist[state.currentTrackIndex];
+        state.isPlaying = true;
+
+        if (currentTrack.isSynth) {
+          // Reset synth pointers if at beginning
+          if (state.currentTime >= state.duration) {
+            state.currentTime = 0;
+            melodyNoteIndex = 0;
+            percussionStepIndex = 0;
+          }
+          nextNoteStartTime = audioCtx.currentTime;
+          nextPercussionTime = audioCtx.currentTime;
+          runSynthLoop();
+        } else if (currentTrack.audioUrl) {
+          // Local uploaded audio
+          playUserAudio(currentTrack);
+        }
+
+        updatePlayPauseUI();
+        showToast("Playing: " + currentTrack.title);
+      }
+
+      function pauseTrackPlayback() {
+        state.isPlaying = false;
+        if (synthPlaybackRafId) {
+          cancelAnimationFrame(synthPlaybackRafId);
+          synthPlaybackRafId = null;
+        }
+        if (userAudioElement && !userAudioElement.paused) {
+          userAudioElement.pause();
+        }
+        updatePlayPauseUI();
+      }
+
+      function playUserAudio(track) {
+        if (!userAudioElement) {
+          userAudioElement = new Audio();
+          userAudioElement.crossOrigin = "anonymous";
+          userAudioElement.addEventListener('ended', onTrackEnded);
+          userAudioElement.addEventListener('timeupdate', () => {
+            if (state.isPlaying && !track.isSynth) {
+              state.currentTime = userAudioElement.currentTime;
+              state.duration = userAudioElement.duration || 180;
+              updateTimelineUI();
+              checkLyricsHighlight();
+            }
+          });
+          // Connect to Web Audio API for visualizer
+          if (audioCtx && !userAudioSourceNode) {
+            userAudioSourceNode = audioCtx.createMediaElementSource(userAudioElement);
+            userAudioSourceNode.connect(masterGainNode);
+          }
+        }
+
+        if (userAudioElement.src !== track.audioUrl) {
+          userAudioElement.src = track.audioUrl;
+        }
+        userAudioElement.currentTime = state.currentTime;
+        userAudioElement.play().catch(e => console.warn(e));
+      }
+
+      function runSynthLoop() {
+        if (!state.isPlaying) return;
+        const currentTrack = state.playlist[state.currentTrackIndex];
+        if (!currentTrack || !currentTrack.isSynth) return;
+
+        const now = audioCtx.currentTime;
+
+        // Schedule melody note
+        if (now >= nextNoteStartTime) {
+          const melody = currentTrack.melody;
+          const noteObj = melody[melodyNoteIndex % melody.length];
+          playDevotionalLeadNote(noteObj.note, noteObj.dur);
+          nextNoteStartTime = now + noteObj.dur;
+          melodyNoteIndex++;
+        }
+
+        // Schedule percussion theka
+        if (now >= nextPercussionTime) {
+          const pattern = currentTrack.percussionPattern;
+          const intensity = pattern[percussionStepIndex % pattern.length];
+          if (intensity > 0) {
+            playPercussionHit(intensity);
+          }
+          const stepSec = 60 / (currentTrack.bpm * 2); // 16th note timing
+          nextPercussionTime = now + stepSec;
+          percussionStepIndex++;
+        }
+
+        // Advance progress timeline
+        if (lastAudioTickTime > 0) {
+          const delta = (performance.now() - lastAudioTickTime) / 1000;
+          state.currentTime += delta;
+
+          if (state.currentTime >= state.duration) {
+            onTrackEnded();
+            return;
+          }
+          updateTimelineUI();
+          checkLyricsHighlight();
+        }
+        lastAudioTickTime = performance.now();
+
+        synthPlaybackRafId = requestAnimationFrame(runSynthLoop);
+      }
+
+      function onTrackEnded() {
+        if (state.loopMode === 'single') {
+          state.currentTime = 0;
+          melodyNoteIndex = 0;
+          percussionStepIndex = 0;
+          if (state.playlist[state.currentTrackIndex].isSynth) {
+            nextNoteStartTime = audioCtx ? audioCtx.currentTime : 0;
+            nextPercussionTime = audioCtx ? audioCtx.currentTime : 0;
+            runSynthLoop();
+          } else {
+            playUserAudio(state.playlist[state.currentTrackIndex]);
+          }
+        } else if (state.loopMode === 'all') {
+          playNextTrack();
+        } else {
+          // Loop off: stop at end of playlist or advance until last
+          if (state.currentTrackIndex < state.playlist.length - 1) {
+            playNextTrack();
+          } else {
+            pauseTrackPlayback();
+            state.currentTime = 0;
+            updateTimelineUI();
+          }
+        }
+      }
+
+      function playNextTrack() {
+        let nextIndex;
+        if (state.isShuffle) {
+          nextIndex = Math.floor(Math.random() * state.playlist.length);
+        } else {
+          nextIndex = (state.currentTrackIndex + 1) % state.playlist.length;
+        }
+        loadTrack(nextIndex, true);
+      }
+
+      function playPrevTrack() {
+        let prevIndex;
+        if (state.currentTime > 4) {
+          // Restart current track if played > 4s
+          seekTo(0);
+          return;
+        }
+        prevIndex = (state.currentTrackIndex - 1 + state.playlist.length) % state.playlist.length;
+        loadTrack(prevIndex, true);
+      }
+
+      function loadTrack(index, autoPlay = false) {
+        if (userAudioElement && !userAudioElement.paused) {
+          userAudioElement.pause();
+        }
+
+        state.currentTrackIndex = index;
+        const track = state.playlist[index];
+        state.currentTime = 0;
+        state.duration = track.duration;
+        melodyNoteIndex = 0;
+        percussionStepIndex = 0;
+        lastAudioTickTime = 0;
+
+        // UI Updates
+        document.getElementById('currentTrackTitle').innerText = track.title;
+        document.getElementById('currentTrackArtist').innerText = track.subtitle;
+        document.getElementById('currentRagaBadge').innerText = track.raga;
+        document.getElementById('trackStatusPill').innerText = track.isSynth ? "Synth Ready" : "Custom File";
+
+        renderPlaylistUI();
+        renderLyricsUI(track);
+        updateTimelineUI();
+
+        if (autoPlay) {
+          startTrackPlayback();
+        } else {
+          pauseTrackPlayback();
+        }
+      }
+
+      function seekTo(timeSec) {
+        state.currentTime = Math.max(0, Math.min(timeSec, state.duration));
+        melodyNoteIndex = 0;
+        percussionStepIndex = 0;
+        if (audioCtx) {
+          nextNoteStartTime = audioCtx.currentTime;
+          nextPercussionTime = audioCtx.currentTime;
+        }
+        if (userAudioElement && !state.playlist[state.currentTrackIndex].isSynth) {
+          userAudioElement.currentTime = state.currentTime;
+        }
+        updateTimelineUI();
+        checkLyricsHighlight();
+      }
+
+      /* ========================================================
+       * 5. SACRED AUDIO VISUALIZER (Mandala & Canvas Wave)
+       * ======================================================== */
+      const canvas = document.getElementById('visualizerCanvas');
+      const ctx = canvas.getContext('2d');
+      const mandalaWrap = document.getElementById('mandalaWrap');
+      const mandalaSvg = document.getElementById('mandalaSvg');
+
+      function resizeCanvas() {
+        const stage = document.getElementById('visualizerStage');
+        canvas.width = stage.clientWidth;
+        canvas.height = stage.clientHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function drawVisualizerFrame() {
+        requestAnimationFrame(drawVisualizerFrame);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        let averageAmplitude = 0;
+
+        if (analyserNode && state.isPlaying) {
+          const bufferLength = analyserNode.frequencyBinCount;
+          const dataArray = new Uint8Array(bufferLength);
+          analyserNode.getByteFrequencyData(dataArray);
+
+          // Calculate average amplitude for mandala pulsation
+          let sum = 0;
+          for (let i = 0; i < bufferLength; i++) {
+            sum += dataArray[i];
+          }
+          averageAmplitude = sum / bufferLength;
+
+          // Draw circular glowing harmonic rays around the mandala
+          const centerX = canvas.width / 2;
+          const centerY = canvas.height / 2;
+          const baseRadius = (Math.min(canvas.width, canvas.height) / 2) * 0.72;
+          const numBars = 64;
+
+          ctx.save();
+          for (let i = 0; i < numBars; i++) {
+            const angle = (i / numBars) * Math.PI * 2;
+            const freqVal = dataArray[i % bufferLength] / 255;
+            const barLength = freqVal * 36;
+
+            const xStart = centerX + Math.cos(angle) * baseRadius;
+            const yStart = centerY + Math.sin(angle) * baseRadius;
+            const xEnd = centerX + Math.cos(angle) * (baseRadius + barLength);
+            const yEnd = centerY + Math.sin(angle) * (baseRadius + barLength);
+
+            const gradient = ctx.createLinearGradient(xStart, yStart, xEnd, yEnd);
+            gradient.addColorStop(0, 'rgba(212, 175, 55, 0.2)');
+            gradient.addColorStop(1, 'rgba(255, 119, 34, 0.75)');
+
+            ctx.beginPath();
+            ctx.moveTo(xStart, yStart);
+            ctx.lineTo(xEnd, yEnd);
+            ctx.lineWidth = 2.5;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = gradient;
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // Pulse Mandala based on beat
+        if (state.isPlaying) {
+          mandalaSvg.classList.add('playing');
+          const scale = 1.0 + (averageAmplitude / 255) * 0.08;
+          mandalaWrap.style.transform = `scale(${scale})`;
+        } else {
+          mandalaSvg.classList.remove('playing');
+          mandalaWrap.style.transform = 'scale(1)';
+        }
+      }
+      drawVisualizerFrame();
+
+      /* ========================================================
+       * 6. SYNCHRONIZED LYRICS HIGHLIGHTING
+       * ======================================================== */
+      function renderLyricsUI(track) {
+        const box = document.getElementById('lyricsScrollBox');
+        box.innerHTML = '';
+
+        if (!track.lyrics || track.lyrics.length === 0) {
+          box.innerHTML = `
+            <div style="text-align:center; padding:40px 10px; color:var(--cream-muted);">
+              <p style="font-size:18px; margin-bottom:8px;">ॐ</p>
+              <p>Custom Audio Track • Meditate in Silent Contemplation</p>
+            </div>
+          `;
+          return;
+        }
+
+        track.lyrics.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'lyrics-card';
+          card.id = `lyricsCard_${idx}`;
+          card.dataset.start = item.start;
+          card.dataset.end = item.end;
+
+          card.innerHTML = `
+            <div class="lyrics-devanagari">${item.devanagari.replace(/\n/g, '<br>')}</div>
+            <div class="lyrics-transliteration">${item.transliteration}</div>
+            <div class="lyrics-meaning">${item.meaning}</div>
+          `;
+
+          // Clicking a verse seeks to its time
+          card.addEventListener('click', () => {
+            seekTo(item.start);
+            if (!state.isPlaying) startTrackPlayback();
+          });
+
+          box.appendChild(card);
+        });
+      }
+
+      function checkLyricsHighlight() {
+        const track = state.playlist[state.currentTrackIndex];
+        if (!track.lyrics) return;
+
+        track.lyrics.forEach((item, idx) => {
+          const card = document.getElementById(`lyricsCard_${idx}`);
+          if (!card) return;
+
+          if (state.currentTime >= item.start && state.currentTime <= item.end) {
+            if (!card.classList.contains('active')) {
+              // Deactivate others
+              document.querySelectorAll('.lyrics-card.active').forEach(c => c.classList.remove('active'));
+              card.classList.add('active');
+              // Smooth auto-scroll
+              card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          } else {
+            card.classList.remove('active');
+          }
+        });
+      }
+
+      /* ========================================================
+       * 7. 108-BEAD JAPAMALA (CHANTING COUNTER)
+       * ======================================================== */
+      const TOTAL_MALA_BEADS = 108;
+      const malaSvg = document.getElementById('malaSvg');
+
+      function initMalaBeadsGraphic() {
+        malaSvg.innerHTML = '';
+        const centerX = 160;
+        const centerY = 160;
+        const radius = 132;
+
+        // Draw 108 Sacred Beads
+        for (let i = 0; i < TOTAL_MALA_BEADS; i++) {
+          // Angle starting from top (Sumeru bead position)
+          const angle = (i / TOTAL_MALA_BEADS) * Math.PI * 2 - Math.PI / 2;
+          const cx = centerX + Math.cos(angle) * radius;
+          const cy = centerY + Math.sin(angle) * radius;
+
+          const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          circle.setAttribute("cx", cx);
+          circle.setAttribute("cy", cy);
+          circle.setAttribute("r", "3.6");
+          circle.setAttribute("fill", "#6b3318");
+          circle.setAttribute("stroke", "#d4af37");
+          circle.setAttribute("stroke-width", "0.6");
+          circle.setAttribute("id", `malaBead_${i}`);
+          circle.setAttribute("class", "mala-bead");
+
+          circle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            incrementMalaCount();
+          });
+
+          malaSvg.appendChild(circle);
+        }
+
+        // Sumeru (Guru Bead) at the very top
+        const sumeru = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        sumeru.setAttribute("cx", centerX);
+        sumeru.setAttribute("cy", centerY - radius - 8);
+        sumeru.setAttribute("r", "7");
+        sumeru.setAttribute("fill", "#ffd76b");
+        sumeru.setAttribute("stroke", "#ff7722");
+        sumeru.setAttribute("stroke-width", "1.5");
+        sumeru.setAttribute("id", "sumeruBead");
+        sumeru.setAttribute("title", "Sumeru Guru Bead");
+        malaSvg.appendChild(sumeru);
+      }
+
+      function incrementMalaCount() {
+        state.malaCount++;
+        state.totalChantsCount++;
+
+        // Haptic feedback vibration if supported on mobile
+        if (navigator.vibrate) {
+          navigator.vibrate(35);
+        }
+
+        // Temple bell chime
+        playTempleBellChime();
+
+        // Mala full cycle completion (108 beads)
+        if (state.malaCount >= TOTAL_MALA_BEADS) {
+          state.malaCount = 0;
+          state.totalMalasCompleted++;
+          showToast("✦ 108 Beads Completed! 1 Mala Finished ✦");
+        }
+
+        updateMalaUI();
+      }
+
+      function resetMalaCounter() {
+        state.malaCount = 0;
+        updateMalaUI();
+        showToast("Japamala counter reset to 0");
+      }
+
+      function updateMalaUI() {
+        document.getElementById('malaBeadCount').innerText = state.malaCount;
+        document.getElementById('malaRoundsCompleted').innerText = state.totalMalasCompleted;
+        document.getElementById('totalChantsCount').innerText = state.totalChantsCount;
+
+        // Highlight active and completed beads
+        for (let i = 0; i < TOTAL_MALA_BEADS; i++) {
+          const bead = document.getElementById(`malaBead_${i}`);
+          if (!bead) continue;
+
+          if (i < state.malaCount) {
+            bead.setAttribute("fill", "#ff7722");
+            bead.setAttribute("filter", "drop-shadow(0 0 4px #ff7722)");
+          } else if (i === state.malaCount) {
+            bead.setAttribute("fill", "#ffe28a");
+            bead.setAttribute("filter", "drop-shadow(0 0 6px #ffd56b)");
+          } else {
+            bead.setAttribute("fill", "#6b3318");
+            bead.removeAttribute("filter");
+          }
+        }
+      }
+
+      /* ========================================================
+       * 8. SLEEP / MEDITATION TIMER
+       * Smooth gradual fade-out of volume when timer completes
+       * ======================================================== */
+      function setMeditationTimer(minutes) {
+        if (state.timerIntervalId) {
+          clearInterval(state.timerIntervalId);
+          state.timerIntervalId = null;
+        }
+
+        state.timerRemainingSec = minutes * 60;
+        document.getElementById('timerCancelBtn').style.display = 'inline-block';
+        showToast(`Meditation timer set for ${minutes} minutes`);
+
+        state.timerIntervalId = setInterval(() => {
+          state.timerRemainingSec--;
+
+          if (state.timerRemainingSec <= 0) {
+            clearInterval(state.timerIntervalId);
+            state.timerIntervalId = null;
+            fadeAudioAndStop();
+            updateTimerUI();
+            showToast("✦ Meditation Session Finished • Om Shanti ✦");
+            return;
+          }
+
+          // Gentle 15-second audio fade-out near end
+          if (state.timerRemainingSec <= 15 && masterGainNode && audioCtx) {
+            const fraction = state.timerRemainingSec / 15;
+            masterGainNode.gain.setValueAtTime(state.masterVolume * fraction, audioCtx.currentTime);
+          }
+
+          updateTimerUI();
+        }, 1000);
+
+        updateTimerUI();
+      }
+
+      function cancelMeditationTimer() {
+        if (state.timerIntervalId) {
+          clearInterval(state.timerIntervalId);
+          state.timerIntervalId = null;
+        }
+        state.timerRemainingSec = null;
+        document.getElementById('timerCancelBtn').style.display = 'none';
+        document.querySelectorAll('.timer-chip').forEach(c => c.classList.remove('active'));
+        updateTimerUI();
+        showToast("Meditation timer cancelled");
+      }
+
+      function fadeAudioAndStop() {
+        pauseTrackPlayback();
+        if (state.isTanpuraOn) {
+          toggleTanpura(false);
+        }
+        if (masterGainNode && audioCtx) {
+          masterGainNode.gain.setValueAtTime(state.masterVolume, audioCtx.currentTime);
+        }
+      }
+
+      function updateTimerUI() {
+        const statusSpan = document.getElementById('timerHeaderStatus');
+        const activeLabel = document.getElementById('activeTimerCountdown');
+
+        if (state.timerRemainingSec && state.timerRemainingSec > 0) {
+          const m = Math.floor(state.timerRemainingSec / 60);
+          const s = state.timerRemainingSec % 60;
+          const fmt = `${m}:${s < 10 ? '0' : ''}${s}`;
+          statusSpan.innerText = `Timer: ${fmt}`;
+          activeLabel.innerText = `(${fmt} remaining)`;
+        } else {
+          statusSpan.innerText = "Timer: Off";
+          activeLabel.innerText = "";
+        }
+      }
+
+      /* ========================================================
+       * 9. PLAYLIST UI & CUSTOM AUDIO FILE UPLOADER
+       * ======================================================== */
+      function renderPlaylistUI() {
+        const container = document.getElementById('playlistContainer');
+        container.innerHTML = '';
+
+        state.playlist.forEach((track, idx) => {
+          const item = document.createElement('div');
+          item.className = `playlist-item ${idx === state.currentTrackIndex ? 'active' : ''}`;
+          
+          const min = Math.floor(track.duration / 60);
+          const sec = Math.floor(track.duration % 60);
+          const durStr = `${min}:${sec < 10 ? '0' : ''}${sec}`;
+
+          item.innerHTML = `
+            <div class="item-meta">
+              <span class="item-num">${idx + 1}</span>
+              <div class="item-title-group">
+                <h4>${track.title}</h4>
+                <p>${track.subtitle}</p>
+              </div>
+            </div>
+            <div class="item-right">
+              <span class="item-tag">${track.isSynth ? 'Synth' : 'Custom'}</span>
+              <span class="item-duration">${durStr}</span>
+            </div>
+          `;
+
+          item.addEventListener('click', () => {
+            if (state.currentTrackIndex === idx && state.isPlaying) {
+              pauseTrackPlayback();
+            } else {
+              loadTrack(idx, true);
+            }
+          });
+
+          container.appendChild(item);
+        });
+      }
+
+      function handleLocalAudioUpload(files) {
+        if (!files || files.length === 0) return;
+
+        Array.from(files).forEach((file, fIdx) => {
+          const objectUrl = URL.createObjectURL(file);
+          const customTrack = {
+            id: `custom_${Date.now()}_${fIdx}`,
+            title: file.name.replace(/\.[^/.]+$/, ""),
+            subtitle: "User Devotional Audio",
+            raga: "Devotional Chant • User Audio",
+            duration: 180, // Default estimate until loaded
+            isSynth: false,
+            audioUrl: objectUrl,
+            lyrics: []
+          };
+
+          // Read duration from audio metadata
+          const tempAudio = new Audio();
+          tempAudio.src = objectUrl;
+          tempAudio.addEventListener('loadedmetadata', () => {
+            customTrack.duration = tempAudio.duration;
+            renderPlaylistUI();
+          });
+
+          state.playlist.push(customTrack);
+        });
+
+        renderPlaylistUI();
+        showToast(`${files.length} custom devotional tracks added to playlist!`);
+      }
+
+      /* ========================================================
+       * 10. UI UPDATES & DOM EVENT LISTENERS
+       * ======================================================== */
+      function updatePlayPauseUI() {
+        const playIcon = document.getElementById('playIconSvg');
+        const pauseIcon = document.getElementById('pauseIconSvg');
+
+        if (state.isPlaying) {
+          playIcon.style.display = 'none';
+          pauseIcon.style.display = 'block';
+        } else {
+          playIcon.style.display = 'block';
+          pauseIcon.style.display = 'none';
+        }
+      }
+
+      function updateTimelineUI() {
+        const fill = document.getElementById('progressBarFill');
+        const currentLabel = document.getElementById('currentTimeLabel');
+        const durLabel = document.getElementById('durationLabel');
+
+        const curMin = Math.floor(state.currentTime / 60);
+        const curSec = Math.floor(state.currentTime % 60);
+        currentLabel.innerText = `${curMin}:${curSec < 10 ? '0' : ''}${curSec}`;
+
+        const durMin = Math.floor(state.duration / 60);
+        const durSec = Math.floor(state.duration % 60);
+        durLabel.innerText = `${durMin}:${durSec < 10 ? '0' : ''}${durSec}`;
+
+        const pct = Math.min(100, Math.max(0, (state.currentTime / state.duration) * 100));
+        fill.style.width = `${pct}%`;
+      }
+
+      function toggleTanpura(forceState = null) {
+        initAudioContext();
+        state.isTanpuraOn = forceState !== null ? forceState : !state.isTanpuraOn;
+
+        const toggleInput = document.getElementById('tanpuraToggle');
+        toggleInput.checked = state.isTanpuraOn;
+
+        const headerStatus = document.getElementById('tanpuraHeaderStatus');
+        headerStatus.innerText = state.isTanpuraOn ? "Tanpura: ON" : "Tanpura: OFF";
+
+        if (state.isTanpuraOn) {
+          startTanpuraEngine();
+          showToast("Tanpura Drone Activated (Sa-Pa-Sa)");
+        } else {
+          stopTanpuraEngine();
+          showToast("Tanpura Drone Stopped");
+        }
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById('toastMessage');
+        const text = document.getElementById('toastText');
+        text.innerText = message;
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2800);
+      }
+
+      // Attach Event Listeners
+      function bindEvents() {
+        // Om Badge & Diya click
+        document.getElementById('omBadge').addEventListener('click', () => {
+          initAudioContext();
+          playTempleBellChime();
+          showToast("ॐ ओंकाराय नमः • Primordial Sacred Sound");
+        });
+
+        document.getElementById('diyaContainer').addEventListener('click', () => {
+          initAudioContext();
+          playTempleBellChime();
+          showToast("Akhand Jyoti • Eternal Flame of Consciousness");
+        });
+
+        // Play/Pause
+        document.getElementById('playPauseBtn').addEventListener('click', () => {
+          if (state.isPlaying) {
+            pauseTrackPlayback();
+          } else {
+            startTrackPlayback();
+          }
+        });
+
+        // Next & Prev
+        document.getElementById('nextBtn').addEventListener('click', playNextTrack);
+        document.getElementById('prevBtn').addEventListener('click', playPrevTrack);
+
+        // Shuffle
+        const shuffleBtn = document.getElementById('shuffleBtn');
+        shuffleBtn.addEventListener('click', () => {
+          state.isShuffle = !state.isShuffle;
+          shuffleBtn.classList.toggle('active', state.isShuffle);
+          showToast(state.isShuffle ? "Shuffle Enabled" : "Shuffle Disabled");
+        });
+
+        // Loop Mode
+        const loopBtn = document.getElementById('loopBtn');
+        loopBtn.addEventListener('click', () => {
+          if (state.loopMode === 'all') {
+            state.loopMode = 'single';
+            loopBtn.classList.add('active');
+            loopBtn.title = "Loop: Single Track";
+            showToast("Looping Single Track");
+          } else if (state.loopMode === 'single') {
+            state.loopMode = 'none';
+            loopBtn.classList.remove('active');
+            loopBtn.title = "Loop: Off";
+            showToast("Looping Off");
+          } else {
+            state.loopMode = 'all';
+            loopBtn.classList.remove('active');
+            loopBtn.title = "Loop: All Tracks";
+            showToast("Looping All Tracks");
+          }
+        });
+
+        // Progress Bar Scrubbing
+        const progressWrap = document.getElementById('progressBarWrap');
+        progressWrap.addEventListener('click', (e) => {
+          const rect = progressWrap.getBoundingClientRect();
+          const clickX = e.clientX - rect.left;
+          const fraction = Math.max(0, Math.min(1, clickX / rect.width));
+          seekTo(fraction * state.duration);
+        });
+
+        // Master Volume Slider
+        const volSlider = document.getElementById('masterVolumeSlider');
+        volSlider.addEventListener('input', (e) => {
+          state.masterVolume = parseFloat(e.target.value);
+          if (masterGainNode && audioCtx) {
+            masterGainNode.gain.setValueAtTime(state.masterVolume, audioCtx.currentTime);
+          }
+        });
+
+        // Tanpura Controls
+        document.getElementById('tanpuraToggle').addEventListener('change', (e) => {
+          toggleTanpura(e.target.checked);
+        });
+
+        document.getElementById('headerTanpuraBtn').addEventListener('click', () => {
+          toggleTanpura();
+        });
+
+        document.getElementById('tanpuraVolSlider').addEventListener('input', (e) => {
+          state.tanpuraVolume = parseFloat(e.target.value);
+          if (tanpuraGainNode && audioCtx) {
+            tanpuraGainNode.gain.setValueAtTime(state.tanpuraVolume, audioCtx.currentTime);
+          }
+        });
+
+        // Meditation Timer Chips
+        document.querySelectorAll('.timer-chip[data-min]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            document.querySelectorAll('.timer-chip').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            const min = parseInt(btn.dataset.min, 10);
+            setMeditationTimer(min);
+          });
+        });
+
+        document.getElementById('timerCancelBtn').addEventListener('click', cancelMeditationTimer);
+        document.getElementById('headerTimerBtn').addEventListener('click', () => {
+          setMeditationTimer(20);
+        });
+
+        // Audio File Upload
+        const fileInput = document.getElementById('fileUploadInput');
+        fileInput.addEventListener('change', (e) => {
+          handleLocalAudioUpload(e.target.files);
+        });
+
+        // Right Column Tab Switcher
+        const tabBtnLyrics = document.getElementById('tabBtnLyrics');
+        const tabBtnMala = document.getElementById('tabBtnMala');
+        const tabLyrics = document.getElementById('tabLyrics');
+        const tabMala = document.getElementById('tabMala');
+
+        tabBtnLyrics.addEventListener('click', () => {
+          tabBtnLyrics.classList.add('active');
+          tabBtnMala.classList.remove('active');
+          tabLyrics.classList.add('active');
+          tabMala.classList.remove('active');
+        });
+
+        tabBtnMala.addEventListener('click', () => {
+          tabBtnMala.classList.add('active');
+          tabBtnLyrics.classList.remove('active');
+          tabMala.classList.add('active');
+          tabLyrics.classList.remove('active');
+        });
+
+        // Japamala Interactive Controls
+        document.getElementById('malaCenterDial').addEventListener('click', incrementMalaCount);
+        document.getElementById('malaChantBtn').addEventListener('click', incrementMalaCount);
+        document.getElementById('malaResetBtn').addEventListener('click', resetMalaCounter);
+
+        const bellToggleBtn = document.getElementById('malaBellToggleBtn');
+        bellToggleBtn.addEventListener('click', () => {
+          state.isBellSoundOn = !state.isBellSoundOn;
+          bellToggleBtn.innerText = state.isBellSoundOn ? "🔔 Bell: ON" : "🔕 Bell: OFF";
+          showToast(state.isBellSoundOn ? "Temple Bell Sound On" : "Temple Bell Sound Muted");
+        });
+
+        // Spacebar Shortcut for Japamala Chanting
+        window.addEventListener('keydown', (e) => {
+          // If user is focused on an input/select, don't trigger chant
+          if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+
+          if (e.code === 'Space') {
+            e.preventDefault();
+            incrementMalaCount();
+          }
+        });
+
+        // Mantra selector change
+        const mantraSelect = document.getElementById('mantraSelect');
+        mantraSelect.addEventListener('change', (e) => {
+          showToast(`Active Mantra: ${e.target.value}`);
+        });
+      }
+
+      /* ========================================================
+       * 11. INITIALIZATION ON PAGE LOAD
+       * ======================================================== */
+      function init() {
+        initMalaBeadsGraphic();
+        renderPlaylistUI();
+        loadTrack(0, false);
+        bindEvents();
+        updateMalaUI();
+        updateTimerUI();
+
+        // First user gesture initializes Web Audio Context
+        const unlockAudio = () => {
+          initAudioContext();
+          document.removeEventListener('click', unlockAudio);
+          document.removeEventListener('touchstart', unlockAudio);
+        };
+        document.addEventListener('click', unlockAudio);
+        document.addEventListener('touchstart', unlockAudio);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+
+    })();
+  </script>
+</body>
+</html>
