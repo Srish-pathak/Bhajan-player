@@ -1,8 +1,25 @@
-# Anahata (अनाहत) — Serene Bhajan Player & Devotional Sanctuary
+<div align="center">
+
+# 🪔 Anahata (अनाहत) — Serene Bhajan Player & Devotional Sanctuary
 
 An elegant, serene, and interactive single-file web application for devotional Indian classical music, mantras, and meditation. Built entirely with vanilla HTML5, CSS3, and modern **Web Audio API** synthesis — requiring **zero external MP3 links or backend servers** to function offline.
 
-![Anahata Devotional Music Player](screenshot.png) *(Preview)*
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20App-ff7722?style=for-the-badge&logo=google-chrome&logoColor=white)](https://srish-pathak.github.io/Bhajan-player/)
+[![GitHub Pages](https://img.shields.io/badge/Deployed%20with-GitHub%20Pages-24292e?style=for-the-badge&logo=github&logoColor=white)](https://srish-pathak.github.io/Bhajan-player/)
+
+<br/>
+
+### 🌐 **Live Application**: [https://srish-pathak.github.io/Bhajan-player/](https://srish-pathak.github.io/Bhajan-player/)
+
+<br/>
+
+<a href="https://srish-pathak.github.io/Bhajan-player/">
+  <img src="screenshot.jpg" alt="Anahata Bhajan Player Live Preview" width="850" style="border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,0.6);" />
+</a>
+
+<p><em>✦ Click the preview above to open the live sanctuary in your browser ✦</em></p>
+
+</div>
 
 ---
 
@@ -61,9 +78,10 @@ No dependencies, Node.js, or compilation required!
 
 1. Clone or download this repository:
    ```bash
-   git clone https://github.com/Srish-Pathak/bhajan-player.git
+   git clone https://github.com/Srish-pathak/Bhajan-player.git
    ```
-2. Double-click or open `index.html` in any modern web browser (Chrome, Edge, Firefox, Safari).
+2. Double-click or open `index.html` in any modern web browser (Chrome, Edge, Firefox, Safari), or visit the live link at:
+   **[https://srish-pathak.github.io/Bhajan-player/](https://srish-pathak.github.io/Bhajan-player/)**
 3. Click anywhere or press the **Play** button to initialize the Web Audio context.
 
 ---
